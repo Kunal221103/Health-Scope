@@ -13,7 +13,6 @@ if os.getenv("TESSERACT_CMD"):
     pytesseract.pytesseract.tesseract_cmd = os.environ["TESSERACT_CMD"]
 
 
-from google import genai
 
 from fastapi import FastAPI, UploadFile, File
 
@@ -41,7 +40,10 @@ print(
 # ==========================
 
 
-client = genai.Client(api_key=API_KEY) if API_KEY else None
+client = None
+if API_KEY:
+    from google import genai
+    client = genai.Client(api_key=API_KEY)
 
 
 # ==========================
