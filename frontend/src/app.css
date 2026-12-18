@@ -1,0 +1,138 @@
+* {
+    box-sizing: border-box;
+    font-family: Inter, Arial;
+}
+
+body {
+    margin: 0;
+    background: #f6faf9;
+    color: #111;
+}
+
+nav {
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 12%;
+    background: white;
+    box-shadow: 0 5px 20px #eee;
+}
+
+.logo {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    color: #0f766e;
+}
+
+.links {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+button {
+    border: 0;
+    padding: 12px 22px;
+    border-radius: 20px;
+    background: #e8f5f3;
+    cursor: pointer;
+}
+
+main {
+    width: 70%;
+    margin: auto;
+    padding: 50px 0;
+}
+
+.uploadBox,
+.card {
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px #ddd;
+    margin-bottom: 35px;
+}
+
+.uploadBox button {
+    background: #0f766e;
+    color: white;
+    display: block;
+    margin-top: 20px;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.big {
+    line-height: 1.7;
+}
+
+.alert {
+    padding: 15px;
+    border-radius: 15px;
+    background: #fff8e6;
+    margin: 20px 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.param {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px #ddd;
+}
+
+.paramTop {
+    display: flex;
+    justify-content: space-between;
+}
+
+.normal {
+    color: #0f766e;
+    background: #e4f7f2;
+    padding: 6px 15px;
+    border-radius: 20px;
+}
+
+.danger {
+    color: red;
+    background: #ffecec;
+    padding: 6px 15px;
+    border-radius: 20px;
+}
+
+.bar {
+    height: 8px;
+    background: #eee;
+    border-radius: 10px;
+}
+
+.bar span {
+    display: block;
+    width: 60%;
+    height: 100%;
+    background: #7bc7b8;
+}
+
+.special {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.special div {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px #ddd;
+}

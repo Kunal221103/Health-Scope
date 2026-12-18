@@ -1,0 +1,15 @@
+node_modules/
+.venv*/
+venv/
+env/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+uploads/
+*.pdf
+report.pdf
+temp.pdf
+dist/
+.DS_Store
