@@ -1,3 +1,6 @@
+from dotenv import load_dotenv
+load_dotenv()
+
 import os
 import json
 import fitz
@@ -9,7 +12,6 @@ import io
 if os.getenv("TESSERACT_CMD"):
     pytesseract.pytesseract.tesseract_cmd = os.environ["TESSERACT_CMD"]
 
-from dotenv import load_dotenv
 
 from google import genai
 
@@ -18,13 +20,9 @@ from fastapi import FastAPI, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
 
 
-
 # ==========================
 # ENV SETUP
 # ==========================
-
-
-load_dotenv()
 
 
 API_KEY = os.getenv(
@@ -38,7 +36,6 @@ print(
 )
 
 
-
 # ==========================
 # GEMINI CLIENT
 # ==========================
@@ -47,25 +44,21 @@ print(
 client = genai.Client(api_key=API_KEY) if API_KEY else None
 
 
-
 # ==========================
 # FASTAPI APP
 # ==========================
 
 
 app = FastAPI(
-    title="HealthLens AI"
+    title="Health Scope AI"
 )
-
 
 
 app.add_middleware(
 
     CORSMiddleware,
 
-    allow_origins=[
-        "*"
-    ],
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
 
     allow_credentials=True,
 
@@ -80,7 +73,6 @@ app.add_middleware(
 )
 
 
-
 @app.get("/")
 def home():
 
@@ -88,11 +80,9 @@ def home():
 
         "status":"running",
 
-        "message":"HealthLens AI Active"
+        "message":"Health Scope AI Active"
 
     }
-
-
 
 
 # ==========================
@@ -149,9 +139,7 @@ def extract_report_text(
                 )
 
 
-
         pdf.close()
-
 
 
     # IMAGE REPORT
@@ -171,15 +159,12 @@ def extract_report_text(
         )
 
 
-
     return text
-
 
 
 # ==========================
 # ANALYZE API
 # ==========================
-
 
 
 @app.post("/analyze")
@@ -204,7 +189,6 @@ async def analyze(
 )
 
 
-
     if len(report_text.strip()) == 0:
 
 
@@ -218,15 +202,10 @@ async def analyze(
         }
 
 
-
-
-
     # LIMIT TEXT FOR SPEED
 
 
     report_text_ai = report_text[:6000]
-
-
 
 
     # ==========================
@@ -234,11 +213,10 @@ async def analyze(
     # ==========================
 
 
-
     prompt = f"""
 
 
-You are HealthLens AI.
+You are Health Scope AI.
 
 
 Analyze the following medical report.
@@ -333,8 +311,6 @@ Medical Report:
 """
 
 
-
-
         # ==========================
         #  GEMINI PROCESS
         # ==========================
@@ -349,7 +325,7 @@ Medical Report:
 
         response = client.models.generate_content(
 
-            model="gemini-2.0-flash-lite",
+            model=os.getenv("GEMINI_MODEL", "gemini-2.0-flash-lite"),
 
             contents=prompt
 
@@ -410,7 +386,6 @@ Medical Report:
             )
 
 
-
     except Exception as e:
 
 
@@ -455,13 +430,9 @@ Medical Report:
         }
 
 
-
-
-
     # ==========================
     # RESPONSE TO FRONTEND
     # ==========================
-
 
 
     return {
@@ -471,10 +442,8 @@ Medical Report:
         "success",
 
 
-
         "filename":
         file.filename,
-
 
 
         "summary":{
@@ -486,13 +455,11 @@ Medical Report:
             ),
 
 
-
             "recommendation":
-            "Generated using HealthLens AI"
+            "Generated using Health Scope AI"
 
 
         },
-
 
 
         "parameters":
@@ -501,7 +468,6 @@ Medical Report:
                 "parameters",
                 []
             ),
-
 
 
         "specialist":
@@ -521,7 +487,6 @@ Medical Report:
             ),
 
 
-
         "recommendations":
 
             ai_data.get(
@@ -531,7 +496,6 @@ Medical Report:
                 []
 
             ),
-
 
 
         "extracted_text":
